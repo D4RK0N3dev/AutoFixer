@@ -2,11 +2,17 @@
 
 Ekran główny dla kierowcy i drawer „Porada Adama”. Odpowiada na jedno pytanie: **co w moim aucie trzeba zrobić najpierw**.
 
-| Start | Po trzech „+500 km” | Porada Adama |
-|---|---|---|
-| ![Ekran główny](docs/img/home.jpg) | ![Klocki po terminie](docs/img/overdue.jpg) | ![Drawer z poradą](docs/img/drawer.jpg) |
+| Start | Po trzech „+500 km” | Nic pilnego | Porada Adama |
+|---|---|---|---|
+| ![Ekran główny](docs/img/home.jpg) | ![Klocki po terminie](docs/img/overdue.jpg) | ![Wszystko w porządku](docs/img/all-good.jpg) | ![Drawer z poradą](docs/img/drawer.jpg) |
 
-Szare kółko z zębatką na zrzutach to przycisk Expo Go, nie część aplikacji.
+Szare kółko z zębatką na zrzutach to przycisk Expo Go, nie część aplikacji. Na iPhonie jest niebieskie.
+
+**Nagrania:**
+- [demo.mp4](docs/media/demo.mp4): emulator Androida, 45 s. Znacznik w lewym górnym rogu pokazuje nazwę haptyki; w aplikacji jest domyślnie wyłączony.
+- [demo-iphone.mp4](docs/media/demo-iphone.mp4): iPhone 16 Pro, 50 s, 60 kl./s. Najlepiej oddaje płynność ruchu.
+
+**Zapis sesji z AI:** [claude-export-full.md](claude-export-full.md) to cała rozmowa, odtworzona z lokalnego logu. [claude-export.txt](claude-export.txt) to oryginalny `/export`, który objął tylko końcówkę.
 
 ## Wymagania
 - **Node:** 22.13 lub nowszy z linii 22, 24.3 lub nowszy z linii 24, albo 26 i nowszy. Takie zakresy podają Expo 58 i React Native 0.88.
@@ -26,10 +32,10 @@ Potem naciśnij `i` (symulator iOS) albo `a` (emulator Androida). Na telefonie z
 4. Zamknij drawer gestem, przyciskiem, tapnięciem w tło albo systemowym „wstecz”. Można go złapać w locie i pociągnąć w górę.
 
 ## Decyzje
-<!-- TODO: opis decyzji -->
+Ekran główny odpowiada na jedno pytanie: co w moim aucie trzeba zrobić najpierw. Na górze jest auto z przebiegiem, a pod nim jedna duża karta z najpilniejszą rzeczą: ile kilometrów zostało i ile kosztuje zrobienie tego samemu albo w warsztacie. Bezpieczeństwo ma pierwszeństwo przed terminem, więc klocki wyprzedzają filtr kabinowy, nawet gdy filtr jest już po terminie. Gdy nic nie jest pilne, ekran mówi to wprost i pokazuje, co będzie następne. Drawer „Porada Adama” napisałem na Reanimated i Gesture Handler bez gotowej biblioteki, bo chciałem mieć kontrolę nad sprężyną, progiem zamknięcia i haptyką.
 
-## Workflow
-<!-- TODO: opis workflow -->
+## Workflow z AI
+Pracowałem z Claude Code: najpierw plan i ryzyka, potem fazy, każda na osobnej gałęzi i z PR (dwie ostatnie połączyłem). Główny model pisał kod, a testy na emulatorze i zrzuty robił tańszy subagent. Sam przeglądałem kod i PR-y, a ruch i haptykę sprawdzałem na iPhonie 16 Pro i Motoroli Moto G60. Po tych testach zleciłem poprawki: nierówne cyfry licznika, przeskakujące przyciski przy przebiegu i za małe ikony. Kazałem też sprawdzić w źródłach porady, które model napisał z ogólnej wiedzy, i przywrócić haptykę na Androidzie, gdy ją wyłączył.
 
 ## Struktura katalogów
 ```
