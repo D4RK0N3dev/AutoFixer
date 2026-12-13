@@ -1,0 +1,166 @@
+{
+  "cars": [
+    {
+      "id": "octavia",
+      "make": "Skoda",
+      "model": "Octavia III",
+      "engine": "2.0 TDI",
+      "powerHp": 150,
+      "year": 2017,
+      "vin": "TMBJG7NE4H0000187",
+      "vinVerified": true,
+      "odometerKm": 187400,
+      "serviceItems": [
+        {
+          "id": "front-pads",
+          "name": "Klocki hamulcowe przód",
+          "critical": true,
+          "interval": { "km": 60000 },
+          "lastService": { "km": 128200, "date": "2023-09-05" },
+          "diy": { "difficulty": "medium", "minutes": 60 },
+          "workshopPln": 320,
+          "parts": [
+            { "id": "oct-pads-trw", "brand": "TRW", "name": "Klocki przód, komplet na oś", "pricePln": 169 },
+            { "id": "oct-pads-brembo", "brand": "Brembo", "name": "Klocki przód, komplet na oś", "pricePln": 189 },
+            { "id": "oct-pads-ate", "brand": "ATE", "name": "Klocki przód, komplet na oś", "pricePln": 209 }
+          ]
+        },
+        {
+          "id": "oil",
+          "name": "Olej i filtr oleju",
+          "critical": false,
+          "interval": { "km": 15000, "months": 12 },
+          "lastService": { "km": 175400, "date": "2026-05-18" },
+          "diy": { "difficulty": "medium", "minutes": 45 },
+          "workshopPln": 420,
+          "parts": [
+            { "id": "oct-oil-valeo", "brand": "Valeo", "name": "Filtr + olej 5W-30 VW 507.00, 5 l", "pricePln": 229 },
+            { "id": "oct-oil-bosch", "brand": "Bosch", "name": "Filtr + olej 5W-30 VW 507.00, 5 l", "pricePln": 245 }
+          ]
+        },
+        {
+          "id": "cabin-filter",
+          "name": "Filtr kabinowy",
+          "critical": false,
+          "interval": { "km": 30000, "months": 12 },
+          "lastService": { "km": 163200, "date": "2025-10-06" },
+          "diy": { "difficulty": "easy", "minutes": 15 },
+          "workshopPln": 110,
+          "parts": [
+            { "id": "oct-cabin-valeo", "brand": "Valeo", "name": "Filtr kabinowy węglowy", "pricePln": 49 },
+            { "id": "oct-cabin-bosch", "brand": "Bosch", "name": "Filtr kabinowy węglowy", "pricePln": 59 }
+          ]
+        },
+        {
+          "id": "timing-belt",
+          "name": "Rozrząd z pompą wody",
+          "critical": true,
+          "interval": { "km": 210000 },
+          "lastService": { "km": 112000, "date": "2022-09-14" },
+          "diy": { "difficulty": "hard", "minutes": 300 },
+          "workshopPln": 2000,
+          "parts": [
+            { "id": "oct-timing-bosch", "brand": "Bosch", "name": "Zestaw rozrządu z pompą wody", "pricePln": 849 },
+            { "id": "oct-timing-skf", "brand": "SKF", "name": "Zestaw rozrządu z pompą wody", "pricePln": 899 }
+          ]
+        },
+        {
+          "id": "front-discs",
+          "name": "Tarcze hamulcowe przód",
+          "critical": true,
+          "interval": { "km": 120000 },
+          "lastService": { "km": 128200, "date": "2023-09-05" },
+          "diy": { "difficulty": "medium", "minutes": 90 },
+          "workshopPln": 820,
+          "parts": [
+            { "id": "oct-discs-trw", "brand": "TRW", "name": "Tarcze przód, 2 szt.", "pricePln": 389 },
+            { "id": "oct-discs-ate", "brand": "ATE", "name": "Tarcze przód, 2 szt.", "pricePln": 439 },
+            { "id": "oct-discs-brembo", "brand": "Brembo", "name": "Tarcze przód, 2 szt.", "pricePln": 469 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yaris",
+      "make": "Toyota",
+      "model": "Yaris III",
+      "engine": "1.5 Hybrid",
+      "powerHp": 100,
+      "year": 2019,
+      "vin": "VNKKD3D30KA000640",
+      "vinVerified": true,
+      "odometerKm": 64000,
+      "note": "Hybryda przy hamowaniu odzyskuje energię, więc klocki zużywają się wolno. Rozrząd jest na łańcuchu, bez planowej wymiany.",
+      "serviceItems": [
+        {
+          "id": "oil",
+          "name": "Olej i filtr oleju",
+          "critical": false,
+          "interval": { "km": 15000, "months": 12 },
+          "lastService": { "km": 59200, "date": "2026-07-02" },
+          "diy": { "difficulty": "medium", "minutes": 40 },
+          "workshopPln": 320,
+          "parts": [
+            { "id": "yar-oil-valeo", "brand": "Valeo", "name": "Filtr + olej 0W-20, 4 l", "pricePln": 179 },
+            { "id": "yar-oil-bosch", "brand": "Bosch", "name": "Filtr + olej 0W-20, 4 l", "pricePln": 189 }
+          ]
+        },
+        {
+          "id": "cabin-filter",
+          "name": "Filtr kabinowy",
+          "critical": false,
+          "interval": { "km": 30000, "months": 12 },
+          "lastService": { "km": 59200, "date": "2026-07-02" },
+          "diy": { "difficulty": "easy", "minutes": 10 },
+          "workshopPln": 80,
+          "parts": [
+            { "id": "yar-cabin-valeo", "brand": "Valeo", "name": "Filtr kabinowy węglowy", "pricePln": 42 },
+            { "id": "yar-cabin-bosch", "brand": "Bosch", "name": "Filtr kabinowy węglowy", "pricePln": 49 }
+          ]
+        },
+        {
+          "id": "brake-fluid",
+          "name": "Płyn hamulcowy",
+          "critical": true,
+          "interval": { "km": 60000, "months": 24 },
+          "lastService": { "km": 59200, "date": "2026-07-02" },
+          "diy": { "difficulty": "hard", "minutes": 60 },
+          "workshopPln": 140,
+          "parts": [
+            { "id": "yar-fluid-trw", "brand": "TRW", "name": "Płyn hamulcowy DOT 4, 1 l", "pricePln": 32 },
+            { "id": "yar-fluid-bosch", "brand": "Bosch", "name": "Płyn hamulcowy DOT 4, 1 l", "pricePln": 36 },
+            { "id": "yar-fluid-ate", "brand": "ATE", "name": "Płyn hamulcowy DOT 4, 1 l", "pricePln": 39 }
+          ]
+        },
+        {
+          "id": "front-pads",
+          "name": "Klocki hamulcowe przód",
+          "critical": true,
+          "interval": { "km": 100000 },
+          "lastService": { "km": 0, "date": "2019-03-14" },
+          "diy": { "difficulty": "medium", "minutes": 60 },
+          "workshopPln": 240,
+          "parts": [
+            { "id": "yar-pads-trw", "brand": "TRW", "name": "Klocki przód, komplet na oś", "pricePln": 139 },
+            { "id": "yar-pads-ate", "brand": "ATE", "name": "Klocki przód, komplet na oś", "pricePln": 159 },
+            { "id": "yar-pads-brembo", "brand": "Brembo", "name": "Klocki przód, komplet na oś", "pricePln": 165 }
+          ]
+        },
+        {
+          "id": "front-discs",
+          "name": "Tarcze hamulcowe przód",
+          "critical": true,
+          "interval": { "km": 120000 },
+          "lastService": { "km": 0, "date": "2019-03-14" },
+          "diy": { "difficulty": "medium", "minutes": 90 },
+          "workshopPln": 520,
+          "parts": [
+            { "id": "yar-discs-trw", "brand": "TRW", "name": "Tarcze przód, 2 szt.", "pricePln": 269 },
+            { "id": "yar-discs-ate", "brand": "ATE", "name": "Tarcze przód, 2 szt.", "pricePln": 299 },
+            { "id": "yar-discs-brembo", "brand": "Brembo", "name": "Tarcze przód, 2 szt.", "pricePln": 319 }
+          ]
+        }
+      ]
+    }
+  ]
+}

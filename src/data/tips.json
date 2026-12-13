@@ -1,0 +1,74 @@
+[
+  {
+    "id": "pads-thickness",
+    "serviceItemId": "front-pads",
+    "title": "Zmierz je przez felgę",
+    "body": "Poświeć latarką między ramiona felgi. Nowa okładzina ma ok. 10–12 mm. Poniżej 3 mm zaplanuj wymianę, poniżej 2 mm zrób ją od razu."
+  },
+  {
+    "id": "pads-torque",
+    "serviceItemId": "front-pads",
+    "title": "Koła dokręć z wyczuciem",
+    "body": "Po wymianie klocków użyj klucza dynamometrycznego: 120 Nm w Octavii III, 103 Nm w Yarisie III. Po 50 km sprawdź śruby jeszcze raz."
+  },
+  {
+    "id": "pads-bedding",
+    "serviceItemId": "front-pads",
+    "title": "Daj im 200 km",
+    "body": "Po wymianie wciskaj pedał, aż stwardnieje, dopiero potem ruszaj. Przez pierwsze 200 km hamuj delikatnie, tak żeby nie włączał się ABS."
+  },
+  {
+    "id": "oil-dipstick",
+    "serviceItemId": "oil",
+    "title": "Dolewaj po pół litra",
+    "body": "Stań na równym, zgaś rozgrzany silnik i odczekaj 5 minut. Jeśli brakuje oleju, dolewaj po 0,5 litra i za każdym razem sprawdź bagnet. Nie przekraczaj MAX."
+  },
+  {
+    "id": "oil-short-trips",
+    "serviceItemId": "oil",
+    "title": "Jeździsz głównie po mieście?",
+    "body": "Latem olej rozgrzewa się po 5–10 km, zimą nawet po 12–15. Na krótszych trasach zostaje w nim woda i paliwo, więc raz w tygodniu przejedź 30–50 km."
+  },
+  {
+    "id": "oil-spec",
+    "serviceItemId": "oil",
+    "title": "Samo 5W-30 to za mało",
+    "body": "W Octavii 2.0 TDI szukaj na etykiecie normy VW 507.00. Olej bez niej skraca życie filtra DPF. Yaris Hybrid potrzebuje rzadszego 0W-20."
+  },
+  {
+    "id": "cabin-diy",
+    "serviceItemId": "cabin-filter",
+    "title": "Zostaw sobie 50 zł",
+    "body": "Filtr kupisz za 40–60 zł, a w warsztacie z wymianą zapłacisz 80–110 zł. Często siedzi za schowkiem pasażera i wyjmiesz go bez narzędzi."
+  },
+  {
+    "id": "cabin-fog",
+    "serviceItemId": "cabin-filter",
+    "title": "Szyby parują mimo nawiewu?",
+    "body": "Włącz klimatyzację, także zimą, bo osusza powietrze. Jeśli nawiew jest słaby, sprawdź filtr kabinowy. Zapchany gorzej odprowadza wilgoć."
+  },
+  {
+    "id": "cabin-arrow",
+    "serviceItemId": "cabin-filter",
+    "title": "Zdjęcie, odkurzacz, strzałka",
+    "body": "Zrób zdjęcie starego filtra, zanim go wyjmiesz. Odkurz liście z obudowy, a nowy włóż tak, żeby strzałka AIR FLOW wskazywała tę samą stronę."
+  },
+  {
+    "id": "general-tyres",
+    "serviceItemId": null,
+    "title": "Mróz zabiera ciśnienie",
+    "body": "Każde 10°C mniej to ok. 0,1 bara mniej w oponach. Sprawdź je rano, przed jazdą. Właściwą wartość znajdziesz na naklejce przy drzwiach lub w instrukcji."
+  },
+  {
+    "id": "general-warning-lights",
+    "serviceItemId": null,
+    "title": "Miga czy świeci?",
+    "body": "Żółty „check engine” świeci: umów diagnostykę. Miga: zatrzymaj się, gdy to bezpieczne, i nie jedź dalej. Czerwona oliwiarka: stań i od razu zgaś silnik."
+  },
+  {
+    "id": "general-history",
+    "serviceItemId": null,
+    "title": "Faktura warta tyle co rozrząd",
+    "body": "Przy każdej wymianie zrób zdjęcie faktury i licznika. Bez dowodu na rozrząd kupujący założy, że trzeba go wymienić, i będzie negocjować cenę."
+  }
+]
