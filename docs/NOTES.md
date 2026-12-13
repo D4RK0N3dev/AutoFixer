@@ -7,9 +7,9 @@
 | Płynność ruchu ekranu głównego | – | tak, bardzo dobra na obu |
 | Haptyka ekranu głównego | nie da się | tak: iPhone bardzo dobrze, Moto o wiele gorzej ([HAPTICS.md](HAPTICS.md)) |
 | Szerokości 320–432 dp i czcionka 100–200% | tak, 6 wariantów | – |
-| Drawer: porady, cztery sposoby zamykania, nagranie otwarcia | tak | **jeszcze nie** |
-| Haptyka drawera | tylko nazwy w Haptic HUD | **jeszcze nie** |
-| Ograniczenie ruchu w systemie | tak | **jeszcze nie** |
+| Drawer: porady, cztery sposoby zamykania, nagranie otwarcia | tak | tak, działa na obu |
+| Haptyka drawera | tylko nazwy w Haptic HUD | brak osobnej oceny |
+| Ograniczenie ruchu w systemie | tak | nie sprawdzono |
 
 Symulatora iOS nie było, bo projekt powstał na Linuksie.
 
@@ -34,4 +34,4 @@ Symulatora iOS nie było, bo projekt powstał na Linuksie.
 - **Momentu dokręcania kół w Yarisie nie podajemy**, bo nie udało się go potwierdzić.
 
 ## Co dalej
-Najpierw sprawdzić drawer na obu telefonach i w razie potrzeby dostroić `drawerOpen` i `drawerClose` w `src/theme/tokens.ts`. Pozostałe pomysły są w [README](../README.md).
+Ocenić haptykę drawera osobno na iPhonie i na Moto G60. Sprężyny drawera stroi się w `src/theme/tokens.ts` (`drawerOpen`, `drawerClose`). Pozostałe pomysły są w [README](../README.md).
