@@ -5,8 +5,11 @@ import {
   SERVICE_ITEM_IDS,
   type Car,
   type Garage,
+  type MonthlyCost,
   type Part,
+  type Question,
   type ServiceItem,
+  type ServiceItemId,
   type Tip,
 } from '@/domain/types';
 
@@ -94,6 +97,14 @@ function serviceItem(value: unknown, path: string): ServiceItem {
   };
 }
 
+function monthlyCost(value: unknown, path: string): MonthlyCost {
+  const raw = object(value, path);
+  return {
+    monthsAgo: integer(raw.monthsAgo, `${path}.monthsAgo`, 0),
+    amountPln: integer(raw.amountPln, `${path}.amountPln`, 0),
+  };
+}
+
 function car(value: unknown, path: string): Car {
   const raw = object(value, path);
   return {
@@ -108,6 +119,7 @@ function car(value: unknown, path: string): Car {
     odometerKm: integer(raw.odometerKm, `${path}.odometerKm`, 0),
     ...(raw.note !== undefined && { note: text(raw.note, `${path}.note`) }),
     serviceItems: list(raw.serviceItems, `${path}.serviceItems`, serviceItem),
+    costHistory: list(raw.costHistory, `${path}.costHistory`, monthlyCost),
   };
 }
 
@@ -115,15 +127,28 @@ export function parseGarage(value: unknown): Garage {
   return { cars: list(object(value, 'garage').cars, 'cars', car) };
 }
 
+/** null = not tied to any service item. */
+function serviceItemIdOrNull(value: unknown, path: string): ServiceItemId | null {
+  return value === null ? null : oneOf(value, path, SERVICE_ITEM_IDS);
+}
+
+export function parseQuestions(value: unknown): Question[] {
+  return list(value, 'questions', (entry, path) => {
+    const raw = object(entry, path);
+    return {
+      id: text(raw.id, `${path}.id`),
+      serviceItemId: serviceItemIdOrNull(raw.serviceItemId, `${path}.serviceItemId`),
+      text: text(raw.text, `${path}.text`),
+    };
+  });
+}
+
 export function parseTips(value: unknown): Tip[] {
   return list(value, 'tips', (entry, path) => {
     const raw = object(entry, path);
     return {
       id: text(raw.id, `${path}.id`),
-      serviceItemId:
-        raw.serviceItemId === null
-          ? null
-          : oneOf(raw.serviceItemId, `${path}.serviceItemId`, SERVICE_ITEM_IDS),
+      serviceItemId: serviceItemIdOrNull(raw.serviceItemId, `${path}.serviceItemId`),
       title: text(raw.title, `${path}.title`),
       body: text(raw.body, `${path}.body`),
     };

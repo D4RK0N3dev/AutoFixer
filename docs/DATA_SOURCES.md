@@ -29,7 +29,7 @@ AutoKarma podaje dwa interwały: „wg producenta” i krótszy „zalecany”. 
 | Porada | Źródło |
 |---|---|
 | `pads-thickness` | nowe 10–12 mm, wymiana poniżej 3 mm: [Brembo](https://www.bremboparts.com/europe/pl/wsparcie/konserwacja/jak-mog%C4%99-oceni%C4%87-czy-moje-klocki-hamulcowe-s%C4%85-zu%C5%BCyte-335458); granica 2 mm: [TRW](https://www.trwaftermarket.com/globalassets/moto_downloads/technical-tips/pl/trw-moto_installation-tip_pads_pl_p4p_0315.pdf) (instrukcja dla motocykli) |
-| `pads-torque` | 120 Nm: [instrukcja Octavii](https://www.manualslib.com/manual/632535/Skoda-Octavia.html?page=187); 103 Nm: [instrukcja Yarisa](https://www.manualslib.com/manual/878230/Toyota-Yaris-F.html?page=672); kontrola po 50 km: [Continental](https://www.continental-tires.com/pl/pl/tire-knowledge/retorquing-wheels/) |
+| `pads-torque` | 120 Nm: [instrukcja Octavii](https://www.manualslib.com/manual/632535/Skoda-Octavia.html?page=187); kontrola po 50 km: [Continental](https://www.continental-tires.com/pl/pl/tire-knowledge/retorquing-wheels/) |
 | `pads-bedding` | 200 km bez ABS: [Brembo](https://www.bremboparts.com/europe/pl/wsparcie/monta%C5%BC-samoch%C3%B3d/instrukcje-wymiany-tarcz-i-klock%C3%B3w-hamulcowych-ev-kit-280501) |
 | `oil-dipstick` | 5 minut: [YouCanic, VW](https://www.youcanic.com/vehicle/check-volkswagen-engine-oil-level-vw); dolewki po 0,5 l: [instrukcja Skody Yeti](https://www.manualslib.com/manual/740001/Skoda-Yeti.html?page=174) |
 | `oil-short-trips` | 5–10 i 12–15 km: [Antyweb](https://antyweb.pl/jezdzisz-tylko-po-miescie-te-cztery-czesci-auta-padna-najszybciej); trasa 30–50 km raz w tygodniu: [Interia](https://motoryzacja.interia.pl/porady/eksploatacja/news-zimny-silnik-i-krotkie-trasy-mechanicy-tlumacza-dlaczego-to,nId,22432748) |
@@ -43,8 +43,11 @@ AutoKarma podaje dwa interwały: „wg producenta” i krótszy „zalecany”. 
 
 ## Strony znane tylko z wyników wyszukiwania
 
-Instrukcje w serwisie ManualsLib (Octavia, Yaris, Yeti, Ibiza) i poradnik Autodoc blokują automatyczne pobieranie (403).
-Treść pochodzi z fragmentów w wyszukiwarce. Warto otworzyć je w przeglądarce, przede wszystkim momenty dokręcania kół.
+Instrukcje w serwisie ManualsLib (Octavia, Yeti, Ibiza) i poradnik Autodoc blokują automatyczne pobieranie (403).
+Treść pochodzi z fragmentów w wyszukiwarce. Warto otworzyć je w przeglądarce, przede wszystkim moment dokręcania kół.
+
+Porada `pads-torque` podawała też 103 Nm dla Yarisa III. Instrukcja, z której pochodziła ta liczba, jest niedostępna,
+a to kwestia bezpieczeństwa, więc liczba została usunięta. Porada odsyła do instrukcji auta.
 
 ## Założenia bez bezpośredniego źródła
 
@@ -55,3 +58,5 @@ Treść pochodzi z fragmentów w wyszukiwarce. Warto otworzyć je w przeglądarc
   5 lat, więc fabryczny pasek z 2017 r. nie mógłby mieć statusu „OK”.
 - **Ceny konkretnych części** są orientacyjne. Mieszczą się w ogólnych widełkach, ale nie są ofertą sklepu.
 - **Czas i poziom „zrobisz sam”** to szacunek.
+- **Historia kosztów z 12 miesięcy** (`costHistory`) jest fikcyjna. Kwoty odpowiadają zwykłym wydatkom: wymiana oleju,
+  badanie techniczne, sezonowa wymiana opon.

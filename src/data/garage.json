@@ -10,6 +10,13 @@
       "vin": "TMBJG7NE4H0000187",
       "vinVerified": true,
       "odometerKm": 187400,
+      "costHistory": [
+        { "monthsAgo": 9, "amountPln": 140 },
+        { "monthsAgo": 8, "amountPln": 149 },
+        { "monthsAgo": 7, "amountPln": 420 },
+        { "monthsAgo": 4, "amountPln": 380 },
+        { "monthsAgo": 1, "amountPln": 140 }
+      ],
       "serviceItems": [
         {
           "id": "front-pads",
@@ -91,6 +98,12 @@
       "vinVerified": true,
       "odometerKm": 64000,
       "note": "Hybryda przy hamowaniu odzyskuje energię, więc klocki zużywają się wolno. Rozrząd jest na łańcuchu, bez planowej wymiany.",
+      "costHistory": [
+        { "monthsAgo": 9, "amountPln": 149 },
+        { "monthsAgo": 8, "amountPln": 120 },
+        { "monthsAgo": 5, "amountPln": 540 },
+        { "monthsAgo": 1, "amountPln": 120 }
+      ],
       "serviceItems": [
         {
           "id": "oil",

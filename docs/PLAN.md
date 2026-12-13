@@ -1,5 +1,13 @@
 # AutoFixer „Moje auto”: plan na 2 h
 
+## Zmiany w trakcie prac
+Plan poniżej jest punktem wyjścia. W trakcie zmieniło się:
+- **Fazy 3 i 4 są połączone** w jeden PR, bo kończył się czas.
+- **Drawer:** otwarcie `damping 20, stiffness 200`, haptyka według tabeli w [HAPTICS.md](HAPTICS.md), a nie według tabeli poniżej.
+- **Wykres** to linia SVG z sumą narastająco, a nie słupki.
+- **Zdjęcia nie ma.** Zastępuje je ilustracja w `assets/brake.jpg`.
+- **Nazwy plików** częściowo się różnią. Aktualny podział kodu jest w [README](../README.md), a uwagi i ograniczenia w [NOTES.md](NOTES.md).
+
 ## Context
 Zadanie rekrutacyjne: ekran główny dla kierowcy i drawer z losową poradą, obrazem i wykresem. Oceniane są smak, ruch i haptyka, pomysł, kod i transkrypt. Ekran odpowiada na jedno pytanie: **co w moim aucie trzeba zrobić najpierw**. Repo jest puste (tylko `CLAUDE.md` i `ref/`).
 
@@ -98,7 +106,7 @@ Wpisuję je do `CLAUDE.md` w fazie 0.
 Ruch i haptyka:
 - **Sprężyna jawnie ustawiona.** Domyślna w Reanimated 4 (damping 120, stiffness 900, mass 4) jest tłumiona krytycznie, czyli nie odbija. Start: otwarcie `mass 1, stiffness 220, damping 25`, zamknięcie bez odbicia, obie z prędkością palca.
 - **Zamknięcie:** przesunięcie > 30% wysokości albo prędkość > 800 pt/s. Opór przy ciągnięciu w górę. Przyciemnienie tła wynika z pozycji panelu.
-- **Wykres:** 12 słupków jako `Animated.View` (`scaleY` od dołu, kaskada), start przy ok. 60% otwarcia. Słupki pasują do miesięcznych sum z zerami i nie wymagają `react-native-svg`.
+- **Wykres (zmiana w fazie 4):** linia SVG rysowana przez `strokeDashoffset` w 700 ms. Pokazuje sumę narastająco, bo linia z miesięcznych kwot, w większości zerowych, byłaby samymi szpilkami.
 
 ### Haptyka: osobny projekt na iOS i na Androida
 Skąd „drętwość” na Moto G60. W źródłach `expo-haptics` 58.0.8 na Androidzie:
@@ -115,6 +123,7 @@ Typu silnika w G60 nie potwierdziłem, więc o wyborze decyduje porównanie na T
 | „+500 km” | 3 tyknięcia `selection` razem z licznikiem | jedno `Context_Click` |
 | Przejście w „Po terminie” | `Warning` zamiast tyknięć | `Reject`, do porównania z `Long_Press` |
 
+- **Po teście na telefonach (faza 3):** iPhone 16 Pro wypada bardzo dobrze, Moto G60 o wiele gorzej. Haptyka zostaje włączona na obu platformach, bo wymaga jej zadanie. Obserwacje i propozycja ustawienia: [HAPTICS.md](HAPTICS.md).
 - `lib/haptics.ts` wystawia **zdarzenia** (`drawerOpen`, `thresholdCross`, `becameOverdue`), nie style. Ekran nie wie, jaka to platforma.
 - Na Androidzie: żadnego `impactAsync`/`notificationAsync`, tylko stałe do API 30, minimum 100 ms odstępu między impulsami, błąd nigdy nie psuje interakcji.
 - Na słabym silniku wrażenie premium niesie ruch: skala przycisku pod palcem, sprężyna, zmiana koloru karty. Haptyka jest dodatkiem i żadna informacja nie zależy tylko od niej.
@@ -143,7 +152,7 @@ Typu silnika w G60 nie potwierdziłem, więc o wyborze decyduje porównanie na T
 | Gest od dołu | systemowy gest home na iOS jest blisko drawera; Android ma „wstecz” | uchwyt i przyciski nad insetem; `BackHandler` na Androidzie |
 | Haptyka | iOS: precyzyjny Taptic, milczy w trybie niskiego zużycia energii. Android: zależy od silnika i od systemowego ustawienia wibracji dotyku | dwa osobne zestawy w `lib/haptics.ts`, tabela w sekcji 2 |
 | Odświeżanie | iPhone Pro może mieć 120 Hz | ruch oparty na czasie, nie na klatkach |
-| Duży tekst | Dynamic Type na iOS powiększa mocniej | `maxFontSizeMultiplier` w dużych liczbach, reszta się zawija |
+| Duży tekst i małe ekrany | Dynamic Type na iOS powiększa mocniej; Android ma wiele gęstości ekranu | nagłówki rosną do 130%, reszta do 200%; układ przełącza się na pionowy według `szerokość / skala czcionki`; wysokości cyfr w pełnych pikselach |
 | Liczby | `Intl` może dać inne separatory tysięcy | własne `formatKm` / `formatPln` z testem |
 | Rogi | `borderCurve: 'continuous'` działa tylko na iOS | włączam, na Androidzie nieszkodliwe |
 
