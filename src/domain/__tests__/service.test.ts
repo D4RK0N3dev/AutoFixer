@@ -41,6 +41,7 @@ describe('getItemStatus: mileage', () => {
       remainingDays: null,
       wear: 0,
       status: 'ok',
+      limitedBy: 'km',
     });
   });
 });
@@ -77,10 +78,15 @@ describe('getItemStatus: time', () => {
     expect(getItemStatus(item, 100_000, new Date(2026, 1, 28)).remainingDays).toBe(0);
   });
 
-  it('takes the worse of mileage and time as wear', () => {
-    const item = yearly('2026-06-13'); // about half of the year gone
-    expect(getItemStatus(item, 101_000, TODAY).wear).toBeCloseTo(0.5, 1);
-    expect(getItemStatus(item, 109_000, TODAY).wear).toBe(0.9);
+  it('reports wear for the same limit as the remaining distance or time', () => {
+    // Half of the year gone, but both limits are fine: the text speaks about km, so does the bar.
+    const halfYear = getItemStatus(yearly('2026-06-13'), 102_000, TODAY);
+    expect(halfYear).toMatchObject({ limitedBy: 'km', remainingKm: 8_000, wear: 0.2 });
+
+    // Two weeks left by date: both switch to time.
+    const almostYear = getItemStatus(yearly('2025-12-27'), 102_000, TODAY);
+    expect(almostYear).toMatchObject({ limitedBy: 'days', remainingDays: 14, status: 'soon' });
+    expect(almostYear.wear).toBeCloseTo(351 / 365);
   });
 
   it('treats a service date in the future as serviced today', () => {

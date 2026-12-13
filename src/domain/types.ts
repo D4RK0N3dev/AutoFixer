@@ -53,6 +53,14 @@ export interface Car {
   /** One line about what is specific to servicing this car. */
   note?: string;
   serviceItems: ServiceItem[];
+  /** Service spending by month. Relative months, so the chart never goes stale. */
+  costHistory: MonthlyCost[];
+}
+
+export interface MonthlyCost {
+  /** 0 = this month, 11 = the oldest one shown. */
+  monthsAgo: number;
+  amountPln: number;
 }
 
 export interface Garage {
@@ -67,6 +75,14 @@ export interface Tip {
   body: string;
 }
 
+/** A question chip. Its tips come from the pool of the same service item. */
+export interface Question {
+  id: string;
+  /** null = general question, fits any car. */
+  serviceItemId: ServiceItemId | null;
+  text: string;
+}
+
 /** Always computed from mileage and dates, never stored in JSON. */
 export type ServiceStatus = 'overdue' | 'soon' | 'ok';
 
@@ -75,11 +91,23 @@ export interface ItemStatus {
   remainingKm: number;
   /** Negative when past the date limit, null when the item has no time interval. */
   remainingDays: number | null;
-  /** 0 = just serviced, 1 = interval used up. The worse of mileage and time. */
+  /** 0 = just serviced, 1 = interval used up. Counted by `limitedBy`, like the text next to it. */
   wear: number;
   status: ServiceStatus;
+  /** The limit worth showing: time only when it is in a worse state than mileage. */
+  limitedBy: 'km' | 'days';
 }
 
 export interface EvaluatedItem extends ItemStatus {
   item: ServiceItem;
+}
+
+/** Everything the home screen shows for one car at one mileage. */
+export interface HomeState {
+  /** The card at the top. Null = all fine, the card shows `focus` as the next service. */
+  priority: EvaluatedItem | null;
+  /** The priority, or the nearest upcoming item. The parts rail follows it. */
+  focus: EvaluatedItem;
+  /** Items not already on the card, most urgent first. */
+  queue: EvaluatedItem[];
 }

@@ -1,4 +1,13 @@
-import type { Tip } from './types';
+import type { Car, Question, Tip } from './types';
+
+/** A question gets tips on its own topic. Without one: general tips and those about this car. */
+export function getTipPool(tips: readonly Tip[], question: Question | null, car: Car): Tip[] {
+  if (question) return tips.filter((tip) => tip.serviceItemId === question.serviceItemId);
+  return tips.filter(
+    (tip) =>
+      tip.serviceItemId === null || car.serviceItems.some((item) => item.id === tip.serviceItemId),
+  );
+}
 
 /**
  * Random tip that differs from the previous one. With a single tip in the pool

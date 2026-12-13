@@ -1,5 +1,13 @@
 import { addMonthsToDayNumber, dateToDayNumber, isoToDayNumber } from './dates';
-import type { EvaluatedItem, ItemStatus, ServiceItem, ServiceStatus } from './types';
+import type {
+  Car,
+  EvaluatedItem,
+  HomeState,
+  ItemStatus,
+  ServiceItem,
+  ServiceItemId,
+  ServiceStatus,
+} from './types';
 
 /** "Soon" starts at this much distance or time left, inclusive. */
 export const SOON_KM = 3000;
@@ -29,19 +37,24 @@ export function getItemStatus(item: ServiceItem, currentKm: number, today: Date)
     timeWear = (currentDay - servicedDay) / (dueDay - servicedDay);
   }
 
+  const kmStatus = toStatus(remainingKm, SOON_KM);
+  const daysStatus = remainingDays === null ? 'ok' : toStatus(remainingDays, SOON_DAYS);
+  const limitedBy = SEVERITY[daysStatus] > SEVERITY[kmStatus] ? 'days' : 'km';
+
   return {
     remainingKm,
     remainingDays,
-    wear: clamp01(Math.max(kmWear, timeWear)),
-    status: toStatus(remainingKm, remainingDays),
+    wear: clamp01(limitedBy === 'days' ? timeWear : kmWear),
+    status: limitedBy === 'days' ? daysStatus : kmStatus,
+    limitedBy,
   };
 }
 
-function toStatus(remainingKm: number, remainingDays: number | null): ServiceStatus {
-  const days = remainingDays ?? Infinity;
-  if (remainingKm < 0 || days < 0) return 'overdue';
-  if (remainingKm <= SOON_KM || days <= SOON_DAYS) return 'soon';
-  return 'ok';
+const SEVERITY: Record<ServiceStatus, number> = { ok: 0, soon: 1, overdue: 2 };
+
+function toStatus(remaining: number, soonLimit: number): ServiceStatus {
+  if (remaining < 0) return 'overdue';
+  return remaining <= soonLimit ? 'soon' : 'ok';
 }
 
 /**
@@ -81,4 +94,31 @@ export function getPriority(
 ): EvaluatedItem | null {
   const first = sortByUrgency(items, currentKm, today)[0];
   return first && first.status !== 'ok' ? first : null;
+}
+
+export function getHomeState(car: Car, currentKm: number, today: Date): HomeState {
+  const sorted = sortByUrgency(car.serviceItems, currentKm, today);
+  const [focus, ...rest] = sorted;
+  if (!focus) throw new Error(`Car without service items: ${car.id}`);
+  const priority = getPriority(car.serviceItems, currentKm, today);
+  return { priority, focus, queue: priority ? rest : sorted };
+}
+
+/** Items that cross into "overdue" when the mileage changes. Drives the warning haptic. */
+export function getNewlyOverdue(
+  items: readonly ServiceItem[],
+  fromKm: number,
+  toKm: number,
+  today: Date,
+): ServiceItemId[] {
+  const isOverdue = (item: ServiceItem, km: number) =>
+    getItemStatus(item, km, today).status === 'overdue';
+  return items
+    .filter((item) => !isOverdue(item, fromKm) && isOverdue(item, toKm))
+    .map((item) => item.id);
+}
+
+/** What the job costs in parts when you do it yourself. */
+export function getDiyFromPln(item: ServiceItem): number | null {
+  return item.parts.length > 0 ? Math.min(...item.parts.map((part) => part.pricePln)) : null;
 }

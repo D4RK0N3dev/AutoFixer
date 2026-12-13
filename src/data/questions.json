@@ -1,0 +1,6 @@
+[
+  { "id": "q-pads", "serviceItemId": "front-pads", "text": "Jak sprawdzić klocki?" },
+  { "id": "q-oil", "serviceItemId": "oil", "text": "Jaki olej wlać?" },
+  { "id": "q-cabin", "serviceItemId": "cabin-filter", "text": "Wymienię filtr sam?" },
+  { "id": "q-general", "serviceItemId": null, "text": "O czym pamiętać na co dzień?" }
+]

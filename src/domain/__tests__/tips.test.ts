@@ -1,5 +1,7 @@
-import { pickRandomTip } from '../tips';
-import type { Tip } from '../types';
+import { getTipPool, pickRandomTip } from '../tips';
+import type { Question, Tip } from '../types';
+
+import { garage, questions, tips } from '@/data';
 
 const tip = (id: string): Tip => ({ id, serviceItemId: null, title: id, body: id });
 const POOL = [tip('a'), tip('b'), tip('c')];
@@ -30,5 +32,23 @@ describe('pickRandomTip', () => {
 
   it('ignores a previous tip from another pool', () => {
     expect(pickRandomTip(POOL, 'from-another-pool', () => 0)?.id).toBe('a');
+  });
+});
+
+describe('getTipPool', () => {
+  const car = garage.cars.find((entry) => entry.id === 'octavia')!;
+  const onTopic = (question: Question | null) =>
+    new Set(getTipPool(tips, question, car).map((entry) => entry.serviceItemId));
+
+  it('keeps every question on its topic', () => {
+    for (const question of questions) {
+      expect(onTopic(question)).toEqual(new Set([question.serviceItemId]));
+    }
+  });
+
+  it('mixes topics without a question, but skips parts the car does not have', () => {
+    expect(onTopic(null)).toEqual(new Set(['front-pads', 'oil', 'cabin-filter', null]));
+    const withoutOil = { ...car, serviceItems: car.serviceItems.filter(({ id }) => id !== 'oil') };
+    expect(getTipPool(tips, null, withoutOil).some((t) => t.serviceItemId === 'oil')).toBe(false);
   });
 });
