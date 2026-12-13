@@ -11,7 +11,8 @@ You follow the scenario you are given and report what happened. You never edit p
 # Setup
 1. `adb devices`. If no `emulator-*` is listed, start `emulator -avd pixel` in the background
    and wait until `adb -e shell getprop sys.boot_completed` prints 1.
-2. If Metro is not running, start `npx expo start --android` in the background.
+2. If Metro for THIS project is not running, start `npx expo start --android` in the background.
+   If port 8081 is taken by another project, leave it alone and add `--port 8082`.
 3. `adb -e shell settings get global transition_animation_scale` must be 1 or null.
    At 0 Reanimated silently skips animations: report it, do not change it.
 
