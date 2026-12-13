@@ -22,8 +22,8 @@ Wnioski dla UI:
 
 ## 1. Struktura i typy
 ```
-App.tsx                      fonty, SafeAreaProvider, GestureHandlerRootView, HomeScreen
 src/
+  app/       _layout.tsx (fonty, GestureHandlerRootView, Stack)  index.tsx (HomeScreen)
   data/      garage.json  tips.json  images.ts (ImageKey -> require)  index.ts (parseGarage/parseTips)
   domain/    types.ts  service.ts  tips.ts  costs.ts  format.ts  __tests__/
   theme/     tokens.ts (kolory, odstępy, promienie, typografia, cienie, sprężyny)
@@ -34,7 +34,7 @@ src/
     advice/  AdviceDrawer  CostChart
 assets/  brake.jpg      scripts/ shot.sh
 ```
-`components/Drawer` zna tylko gest, sprężynę i tło. `features/advice` zna treść. Bez expo-routera, bo ekran jest jeden.
+`components/Drawer` zna tylko gest, sprężynę i tło. `features/advice` zna treść. Szablon `default@sdk-58` daje expo-router; zostaje z jedną trasą, a `src/app` nie zawiera logiki UI.
 
 ```ts
 // domain/types.ts
@@ -113,9 +113,9 @@ Wpisuję je do `CLAUDE.md` w fazie 0.
 ### Fazy 1–5
 | # | Czas | Zakres | Gotowe, gdy |
 |---|---|---|---|
-| 1. Fundament | 15 min | `blank-typescript@sdk-58` założony w scratchpadzie i przeniesiony (katalog nie jest pusty); biblioteki przez `expo install`; tokeny, fonty, `scripts/shot.sh`; próbny ekran: sprężyna + pan + **porównanie haptyki** (przycisk na każdy wariant) | próbny ekran działa na emulatorze, Androidzie **i iPhonie**; wybrałeś warianty haptyki na Moto G60; `tsc` i `expo-doctor` czyste |
+| 1. Fundament | 15 min | `default@sdk-58` bez przykładowych ekranów; biblioteki przez `expo install`; Stop hook z `tsc`; próbny ekran: kwadrat pulsujący na `withSpring` | aplikacja startuje na emulatorze, `tsc` i `expo-doctor` czyste; hook zawraca przy błędzie typu |
 | 2. Dane i logika | 20 min | typy, JSON, parsery, `domain`, testy | testy: granice 2000/0/−1 km, ranking, przejście po dwóch „+500”, brak powtórki porady, poprawność obu JSON-ów |
-| 3. Ekran główny | 35 min | nagłówek auta, duża karta, lista, karuzela, „+500 km” z „Cofnij”, chipy | całość z danych; drugie tapnięcie zmienia kartę na „Po terminie” z animacją i haptyką; zrzut wygląda dobrze przy 1080×2400 i dużej czcionce |
+| 3. Ekran główny | 35 min | fonty i pełne tokeny, **porównanie haptyki na Moto G60**, nagłówek auta, duża karta, lista, karuzela, „+500 km” z „Cofnij”, chipy | całość z danych; drugie tapnięcie zmienia kartę na „Po terminie” z animacją i haptyką; zrzut wygląda dobrze przy 1080×2400 i dużej czcionce |
 | 4. Drawer | 30 min | własny drawer, porada, zdjęcie, wykres | zamyka się gestem, tłem, przyciskiem i systemowym „wstecz”; da się go złapać w locie; 10 otwarć bez powtórki pod rząd; działa z reduced motion |
 | 5. Szlif i oddanie | 20 min | poprawki z iPhone'a, README, nagranie, transkrypt | świeży klon + `npm ci` + `npx expo start` działa; `tsc`, `jest`, `expo-doctor` czyste; nagranie z telefonu |
 
@@ -131,7 +131,7 @@ Skąd „drętwość” na Moto G60. W źródłach `expo-haptics` 58.0.8 na Andr
 - `impactAsync(Light)` to wibracja **50 ms z siłą 30/255**, dłuższa niż `Medium` (43 ms). Wolny silnik zdąży tylko zabuczeć. `notificationAsync` trwa 140–330 ms. To najpewniej główny winowajca, niezależnie od sprzętu.
 - `performAndroidHapticsAsync` używa efektów dostrojonych przez producenta, więc powinno być krótsze i czystsze. Stałe z API 34 (`Segment_Tick`, `Toggle_On`) **rzucają wyjątek** na starszym systemie, a G60 ma Androida 11 lub 12.
 
-Typu silnika w G60 nie potwierdziłem, więc o wyborze decyduje porównanie na Twoim telefonie w fazie 1.
+Typu silnika w G60 nie potwierdziłem, więc o wyborze decyduje porównanie na Twoim telefonie na początku fazy 3.
 
 | Moment | iOS (bogato) | Android (oszczędnie) |
 |---|---|---|
@@ -178,7 +178,7 @@ iPhone sprawdzamy na końcu faz 1, 3 i 4, nie dopiero w piątej.
 ## Potrzebne od Ciebie
 1. **`ref/brake.jpg`**: pliku jeszcze nie ma. Potrzebny przed fazą 4 (darmowa licencja, autor do README).
 2. iPhone 16 Pro z Expo Go 58.x w tej samej sieci Wi-Fi na koniec fazy 1. Awaryjnie `npx expo start --tunnel`.
-3. Moto G60 na koniec fazy 1: ok. 2 minuty porównania wariantów haptyki. Włącz w systemie wibracje przy dotyku, bo bez nich efekty Androida milczą.
+3. Moto G60 na początku fazy 3: ok. 2 minuty porównania wariantów haptyki. Włącz w systemie wibracje przy dotyku, bo bez nich efekty Androida milczą.
 
 ## Weryfikacja końcowa
 1. `npx tsc --noEmit`, `npx jest`, `npx expo-doctor`.
