@@ -36,48 +36,22 @@ assets/  brake.jpg      scripts/ shot.sh
 ```
 `components/Drawer` zna tylko gest, sprężynę i tło. `features/advice` zna treść. Szablon `default@sdk-58` daje expo-router; zostaje z jedną trasą, a `src/app` nie zawiera logiki UI.
 
-```ts
-// domain/types.ts
-export type ServiceItemId = 'front-pads' | 'oil' | 'cabin-filter' | 'air-filter' | 'spark-plugs';
-export type Difficulty = 'easy' | 'medium' | 'hard';
-export type ServiceStatus = 'overdue' | 'soon' | 'ok';        // wyliczany, nigdy w JSON
-
-export interface Garage {
-  car: { make: string; model: string; year: number; engine: string;
-         vin: string; vinVerified: boolean; odometerKm: number };
-  serviceItems: ServiceItem[];
-  parts: Part[];
-  costHistory: { monthsAgo: number; amountPln: number }[];     // 12 pozycji, 0..11
-}
-export interface ServiceItem {
-  id: ServiceItemId; name: string;
-  lastServiceKm: number; intervalKm: number; safetyCritical: boolean;
-  cost: { partsPln: number; workshopPln: number };             // workshop = części + robocizna
-  diy: { difficulty: Difficulty; minutes: number };
-}
-export interface Part { id: string; serviceItemId: ServiceItemId; brand: string; name: string; pricePln: number }
-
-export interface ServiceState {                                 // wynik evaluate(item, odometerKm)
-  item: ServiceItem; status: ServiceStatus; remainingKm: number; wear: number; // wear 0..1
-}
-
-// tips.json: Tip[]
-export type TipTopic = 'safety' | 'diy' | 'cost';
-export interface Tip { id: string; serviceItemId: ServiceItemId; topic: TipTopic;
-                       title: string; body: string; image: ImageKey }   // ImageKey = 'brake'
-```
+Typy są w `src/domain/types.ts`: `Garage { cars }` → `Car` → `ServiceItem` (interwał km i opcjonalnie miesięcy, ostatni serwis, `critical`, „zrobisz sam”, koszt w warsztacie, 2–3 części) oraz `Tip` z `serviceItemId` albo `null`. Status nigdy nie trafia do JSON.
 
 Czyste funkcje w `domain`:
-- `evaluate`, `rankByUrgency`, `diffStatuses(prev, next)` (co właśnie zmieniło status → haptyka)
-- `pickTip(pool, lastId, rng)`, `lastTwelveMonths(history, now)`, `formatKm`, `formatPln`
+- `getItemStatus(item, currentKm, today)` → `{ remainingKm, remainingDays, wear, status }`
+- `sortByUrgency`, `getPriority` (`null`, gdy wszystko OK), `pickRandomTip(tips, lastId)`
+- później, razem z UI: formatowanie liczb i historia kosztów do wykresu
 
 Decyzje w danych:
-- **Próg „Wkrótce” to ≤ 2000 km.** Ranking: status → bezpieczeństwo → zapas km, żeby filtr kabinowy nie wyprzedził klocków.
-- **Demo działa po dwóch tapnięciach.** Przebieg 148 200, klocki do 148 900: start „zostało 700 km”, +500 → 200 km, +500 → „300 km po terminie”. Olej (do 150 000) przechodzi przy czwartym.
-- **Chip nie może dać porady nie na temat.** Chipy dotyczą najpilniejszej pozycji, każdy ma swój `topic`, a losowanie idzie w puli tego tematu bez powtórki ostatniej porady. Główny przycisk losuje z całej puli pozycji. Minimum 3 porady na temat, razem 9 o klockach, więc wystarcza jedno zdjęcie.
+- **Dwa auta, dwa stany ekranu.** Octavia ma robotę do zrobienia, Yaris Hybrid jest w porządku i pokazuje „najbliżej: wymiana oleju”.
+- **Próg „Wkrótce” to ≤ 3000 km albo ≤ 30 dni.** Równo 0 km znaczy „teraz”, a „Po terminie” zaczyna się od −1.
+- **Ranking: krytyczne przed resztą.** Klocki, którym zostało 800 km, wyprzedzają filtr kabinowy po terminie. Potem zapas km.
+- **Demo działa po dwóch tapnięciach.** Octavia, przebieg 187 400, klocki do 188 200: start „zostało 800 km”, +500 → 300 km, +500 → „200 km po terminie”.
+- **Chip nie może dać porady nie na temat.** Każdy chip jest powiązany z pozycją serwisową, a losowanie idzie w puli tej pozycji bez powtórki ostatniej porady. 12 porad: po 3 o klockach, oleju i filtrze kabinowym oraz 3 ogólne.
 - **`monthsAgo` zamiast dat**, żeby wykres nie zestarzał się, gdy rekruter odpali projekt za miesiąc.
-- **Tylko interwały km.** Interwały czasowe (płyn hamulcowy co 2 lata) opisuję w README jako świadome cięcie.
-- JSON przechodzi przez `parse*`, bo import JSON poszerza unie do `string`. Bez `as`.
+- **Interwał km i czas, co pierwsze.** Daty serwisów są stałe, ale dobrane tak, że oba stany ekranu utrzymają się do połowy maja 2027.
+- JSON przechodzi przez `parse*`, bo import JSON poszerza unie do `string`. Błąd wskazuje dokładne pole, np. `cars[0].vin`.
 - VIN, ceny i części są fikcyjne i tak opisane w README.
 
 ## 2. Fazy
@@ -114,7 +88,7 @@ Wpisuję je do `CLAUDE.md` w fazie 0.
 | # | Czas | Zakres | Gotowe, gdy |
 |---|---|---|---|
 | 1. Fundament | 15 min | `default@sdk-58` bez przykładowych ekranów; biblioteki przez `expo install`; Stop hook z `tsc`; próbny ekran: kwadrat pulsujący na `withSpring` | aplikacja startuje na emulatorze, `tsc` i `expo-doctor` czyste; hook zawraca przy błędzie typu |
-| 2. Dane i logika | 20 min | typy, JSON, parsery, `domain`, testy | testy: granice 2000/0/−1 km, ranking, przejście po dwóch „+500”, brak powtórki porady, poprawność obu JSON-ów |
+| 2. Dane i logika | 20 min | typy, JSON, parsery, `domain`, testy | testy: granice 3000/0/−1 km i 30/0/−1 dni, ranking, przejście po dwóch „+500”, brak powtórki porady, poprawność obu JSON-ów |
 | 3. Ekran główny | 35 min | fonty i pełne tokeny, **porównanie haptyki na Moto G60**, nagłówek auta, duża karta, lista, karuzela, „+500 km” z „Cofnij”, chipy | całość z danych; drugie tapnięcie zmienia kartę na „Po terminie” z animacją i haptyką; zrzut wygląda dobrze przy 1080×2400 i dużej czcionce |
 | 4. Drawer | 30 min | własny drawer, porada, zdjęcie, wykres | zamyka się gestem, tłem, przyciskiem i systemowym „wstecz”; da się go złapać w locie; 10 otwarć bez powtórki pod rząd; działa z reduced motion |
 | 5. Szlif i oddanie | 20 min | poprawki z iPhone'a, README, nagranie, transkrypt | świeży klon + `npm ci` + `npx expo start` działa; `tsc`, `jest`, `expo-doctor` czyste; nagranie z telefonu |
