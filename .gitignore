@@ -1,0 +1,38 @@
+# deps
+node_modules/
+
+# Expo / Metro
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+
+# native (generated; this project runs in Expo Go)
+/ios
+/android
+
+# secrets and local settings
+.env*
+!.env.example
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+.claude/settings.local.json
+
+# tests and tooling
+coverage/
+*.tsbuildinfo
+npm-debug.*
+yarn-error.*
+
+# emulator screenshots
+shots/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
