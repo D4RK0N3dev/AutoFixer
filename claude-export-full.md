@@ -6,7 +6,7 @@ Wygenerowany skryptem z lokalnego logu sesji. `/export` zapisał tylko część 
 - Wiadomości użytkownika (29), odpowiedzi Claude'a i polecenia narzędzi (207) są w całości.
 - Wyniki narzędzi i komunikaty z tła są skrócone do 25 linii; każde skrócenie jest oznaczone.
 - Pominięto tok rozumowania modelu, wewnętrzne komunikaty Claude Code i automatyczne podsumowania kontekstu.
-- Zamaskowano prywatny adres e-mail i adresy w sieci domowej (66 miejsc).
+- Zamaskowano prywatny adres e-mail oraz adresy IP i MAC w sieci domowej (67 miejsc).
 
 ## 👤 Użytkownik · 12:32:17 UTC
 
@@ -2992,7 +2992,7 @@ Waiting on http://localhost:8082
 
 Logs for your project will appear below.
 Android Bundled 11394ms node_modules/expo-router/entry.js (1792 modules)
-192.168.x.x dev wlp1s0 lladdr cc:00:f1:b2:69:e0 REACHABLE 
+192.168.x.x dev wlp1s0 lladdr xx:xx:xx:xx:xx:xx REACHABLE 
 … [skrócono, pominięto 302 znaków]
 ```
 
